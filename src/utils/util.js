@@ -44,3 +44,11 @@ export async function updateTask(id, title) {
 
   _writeDb(db);
 }
+
+export async function deleteTask(id) {
+  const db = await readDb();
+  const updatedDb = db.filter((task) => task.id !== id);
+
+  _writeDb(updatedDb);
+  return updatedDb;
+}

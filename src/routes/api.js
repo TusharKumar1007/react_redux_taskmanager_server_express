@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { readDb, addTask, updateTask } from "../utils/util.js";
+import { readDb, addTask, updateTask, deleteTask } from "../utils/util.js";
 
 const router = Router();
 
@@ -35,19 +35,28 @@ router.post("/tasks", (req, res) => {
     };
 
     addTask(newTask);
-    res.status(200).json({ message: "saved to db" });
+    res.status(200).json(newTask);
   } catch (e) {
     res.status(500).json({ message: "Failed to create task" });
   }
 });
 
-router.post("/tasks/:id", (req, res) => {
+router.put("/tasks/:id", (req, res) => {
   try {
     const { title } = req.body;
     updateTask(parseInt(req.params.id), title);
     res.status(200).json({ message: "task updated successfully" });
   } catch (e) {
     res.status(500).json({ message: "task update failed" });
+  }
+});
+
+router.delete("/tasks/:id", (req, res) => {
+  try {
+    const updatedDb = deleteTask(parseInt(req.params.id));
+    res.json(updatedDb);
+  } catch {
+    res.status(500).json({ message: "Unable to delete task" });
   }
 });
 
