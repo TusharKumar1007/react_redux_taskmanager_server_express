@@ -21,7 +21,7 @@ export async function readDb(id = null) {
 
 async function _writeDb(db) {
   try {
-    await fs.writeFile(db_path, JSON.stringify(db, null, 2));
+    fs.writeFile(db_path, JSON.stringify(db, null, 2));
   } catch (err) {
     console.error("Failed to write DB:", err);
     throw err;
@@ -31,5 +31,16 @@ async function _writeDb(db) {
 export async function addTask(task) {
   const db = await readDb();
   db.push(task);
+  _writeDb(db);
+}
+
+export async function updateTask(id, title) {
+  const db = await readDb();
+  const index = db.findIndex((task) => task.id === id);
+  if (index === -1) {
+    return res.status(404).json({ message: "task not found" });
+  }
+  db[index] = { ...db[index], title };
+
   _writeDb(db);
 }
