@@ -18,3 +18,18 @@ export async function readDb(id = null) {
   }
   return null;
 }
+
+async function _writeDb(db) {
+  try {
+    await fs.writeFile(db_path, JSON.stringify(db, null, 2));
+  } catch (err) {
+    console.error("Failed to write DB:", err);
+    throw err;
+  }
+}
+
+export async function addTask(task) {
+  const db = await readDb();
+  db.push(task);
+  _writeDb(db);
+}
