@@ -3,14 +3,12 @@ import { readDb } from "../utils/util.js";
 
 const router=Router()
 
-
-
-router.get('/tasks',(req,res)=>{
-    res.json({message:readDb()})
+router.get('/tasks',async (req,res)=>{
+    res.json({tasks:await readDb()})
 });
 
-router.get("/task/:id",(req,res)=>{
-    res.json({message:`task id: ${req.params.id}`})
+router.get("/task/:id",async (req,res)=>{
+    res.json({task:await readDb(1)})
 })
 
 export default router;
